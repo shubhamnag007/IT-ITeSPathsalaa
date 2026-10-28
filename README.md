@@ -1,15 +1,21 @@
-# IT-ITESPATHSALA वेबसाइट (मुफ़्त, अपने-आप अपडेट)
+# IT-ITESPATHSALA वेबसाइट (अपने-आप अपडेट)
 
-GitHub Actions हर 15 मिनट में आपके YouTube चैनल की फ़ीड जाँचता है और नए वीडियो वेबसाइट पर जोड़ता है। YouTube की फ़ीड और GitHub Pages अपडेट होने में कुछ अतिरिक्त समय लग सकता है।
+GitHub Actions वेबसाइट को GitHub Pages पर प्रकाशित करता है और हर 15 मिनट में
+सार्वजनिक YouTube चैनल फ़ीड जाँचता है। नए वीडियो `videos.json` में जोड़े जाते हैं;
+पुराने वीडियो सुरक्षित रहते हैं। YouTube फ़ीड और Pages अपडेट होने में कुछ अतिरिक्त
+समय लग सकता है।
 
-## सेटअप (एक बार, लगभग 5 मिनट)
-1. github.com पर मुफ़्त खाता बनाएँ → **New repository** → नाम रखें (जैसे `itespathsala`) → **Public**।
-2. इस फ़ोल्डर की सभी फ़ाइलें (छिपा हुआ `.github` फ़ोल्डर भी) रिपॉज़िटरी में **Upload files** से डालें।
-3. `config.json` खोलकर `channel_url` में आपका चैनल लिंक पहले से भरा है (`https://www.youtube.com/@IT-ITeSPathshala`) — इसे बस जाँच लें।
-4. **Settings → Pages →** Source: *Deploy from a branch* → Branch: `main` / `(root)` → **Save**।
-5. **Actions** टैब → "नए YouTube वीडियो जोड़ें" → **Run workflow** (पहली बार हाथ से)। इससे मौजूदा वीडियो भी वेबसाइट पर आ जाएँगे; आगे नए वीडियो अपने आप जाँचे जाएँगे।
-6. 1–2 मिनट में साइट `https://आपका-यूज़रनेम.github.io/रिपॉज़िटरी-नाम/` पर लाइव होगी।
+## एक बार का सेटअप
+1. `.github` और `scripts` फ़ोल्डर सहित इस रिपॉज़िटरी को GitHub पर push करें।
+2. `config.json` में चैनल लिंक जाँचें। Updater चैनल ID `videos.json` के
+   `channel.id` से पढ़ता है।
+3. **Settings → Pages** में build and deployment source को **GitHub Actions** चुनें।
+4. **Actions** में **Publish website and update videos** खोलकर पहली बार
+   **Run workflow** चलाएँ। यह मौजूदा नवीनतम वीडियो जोड़ेगा और वेबसाइट प्रकाशित करेगा।
+5. लाइव URL **Settings → Pages** में मिलेगा। इस रिपॉज़िटरी का URL है:
+   `https://shubhamnag007.github.io/IT-ITeSPathsalaa/`
 
-## ध्यान रखें
-- YouTube की फ़ीड ताज़ा 15 वीडियो देती है। पहली बार में वही आएँगे; उसके बाद नए वीडियो जुड़ते जाएँगे और videos.json से पुराने वीडियो हटेंगे नहीं।
-- अपना डोमेन (जैसे yourname.in) चाहें तो Settings → Pages → Custom domain में जोड़ सकते हैं (डोमेन सशुल्क होता है)।
+Workflow `main` पर push और हर 15 मिनट में भी चलता है। नए वीडियो `videos.json` में
+सहेजकर वेबसाइट फिर से प्रकाशित की जाती है। GitHub scheduled runs में देरी कर सकता
+है। YouTube फ़ीड केवल नवीनतम 15 वीडियो देती है, इसलिए पहली बार workflow चलाकर सूची
+भरें; आगे के runs पहले से सहेजे गए वीडियो नहीं हटाएँगे।
