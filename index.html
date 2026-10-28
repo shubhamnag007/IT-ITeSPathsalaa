@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT-ITESPATHSALA – IT-ITeS, NEP 2020 और व्यावसायिक शिक्षा</title>
+<meta name="description" content="IT-ITeS ट्रेड, NEP 2020 और व्यावसायिक शिक्षा के हिंदी वीडियो पाठ।">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--ink:#0d1b4a;--mut:#5b6590;--acc:#ff6a1a;--acc2:#2a6bff;--line:#e1e6f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1230;--card:#131d47;--ink:#f1f4ff;--mut:#a8b2d8;--line:#25316a}}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#08164a,#2f0f6e);color:#fff;padding:28px 16px 36px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand img{width:76px;height:76px;border-radius:50%;border:3px solid #fff}
+h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}.tag{margin:4px 0 0;opacity:.85}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;margin-top:16px}
+.tools{display:flex;gap:12px;margin:22px 0 8px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:200px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+.count{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:12px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,20,80,.18)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#cfd6ee}
+.card div{padding:12px 14px}.card h3{margin:0 0 6px;font-size:1.02rem;line-height:1.4}.card small{color:var(--mut)}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal.on{display:flex}#modal .box{width:min(960px,100%)}
+#modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+#modal a{color:#fff;display:inline-block;margin-top:10px}
+footer{text-align:center;color:var(--mut);padding:24px 16px 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+  <img src="assets/logo.png" alt="IT-ITESPATHSALA लोगो">
+  <div><h1 id="title">IT-ITESPATHSALA</h1><p class="tag" id="tagline"></p></div></div>
+  <a class="btn" id="sub" href="#" target="_blank" rel="noopener">▶ YouTube पर Subscribe करें</a>
+</div></header>
+<main class="wrap">
+  <div class="tools"><input id="q" type="search" placeholder="वीडियो खोजें… (जैसे NEP, IT-ITeS)"><span class="count" id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>अभी कोई वीडियो नहीं मिला।</div>
+</main>
+<div id="modal"><div class="box"><iframe id="player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a id="yt" target="_blank" rel="noopener">YouTube पर देखें ↗</a></div></div>
+<footer>© <span id="yr"></span> <span id="foot"></span> · नए वीडियो अपने आप जुड़ते हैं</footer>
+<script>
+const $=s=>document.querySelector(s);let VIDS=[];
+const fmt=d=>d?new Date(d).toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"}):"";
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=VIDS.filter(v=>(v.title+" "+v.description).toLowerCase().includes(q));
+  $("#grid").innerHTML="";
+  list.forEach(v=>{
+    const c=document.createElement("article");c.className="card";c.tabIndex=0;
+    const img=document.createElement("img");img.loading="lazy";img.alt=v.title;img.src=`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    const d=document.createElement("div");const h=document.createElement("h3");h.textContent=v.title;
+    const s=document.createElement("small");s.textContent=fmt(v.published);d.append(h,s);c.append(img,d);
+    const open=()=>{$("#player").src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;$("#yt").href=`https://www.youtube.com/watch?v=${v.id}`;$("#modal").classList.add("on")};
+    c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter")open()};$("#grid").append(c);
+  });
+  $("#empty").hidden=list.length>0;$("#count").textContent=list.length?`${list.length} वीडियो`:"";
+}
+function close(){$("#modal").classList.remove("on");$("#player").src=""}
+$("#modal").onclick=e=>{if(e.target.id==="modal")close()};document.onkeydown=e=>{if(e.key==="Escape")close()};
+$("#q").oninput=render;$("#yr").textContent=new Date().getFullYear();
+Promise.all([fetch("config.json").then(r=>r.json()),fetch("videos.json?"+Date.now()).then(r=>r.json())]).then(([cfg,db])=>{
+  $("#title").textContent=cfg.site_title||"मेरा चैनल";$("#tagline").textContent=cfg.site_tagline||"";$("#foot").textContent=cfg.site_title||"";
+  $("#sub").href=(db.channel&&db.channel.url)||(/^https?:/.test(cfg.channel_url)?cfg.channel_url:"https://www.youtube.com");
+  VIDS=db.videos||[];render();
+}).catch(()=>{$("#empty").hidden=false;$("#empty").textContent="डेटा लोड नहीं हो सका।"});
+</script>
+</body>
+</html>
